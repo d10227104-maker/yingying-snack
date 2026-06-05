@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>莹莹运动零食打勾系统</title>
+  <style>
+    :root {
+      --bg: #fff8f5;
+      --card: #ffffff;
+      --text: #3f3634;
+      --muted: #7a6b67;
+      --line: #efdcd6;
+      --green: #6fb47c;
+      --green-soft: #edf8ef;
+      --yellow: #d6ab2f;
+      --yellow-soft: #fff7dc;
+      --red: #dc6f74;
+      --red-soft: #fff0f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    main {
+      width: min(1080px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    button, input {
+      font: inherit;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #fff0eb 100%);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .progress-wrap {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 14px;
+      background: #f3e4df;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--green);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .goal-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .goal-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .goal-card h2 {
+      margin-bottom: 6px;
+      font-size: 22px;
+    }
+
+    .goal-form {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 10px;
+    }
+
+    .goal-form label {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .goal-form input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fffaf8;
+      color: var(--text);
+    }
+
+    .goal-message {
+      background: #fff7dc;
+      border: 1px solid #ead287;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .metric, .panel, .slot, .result-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .metric {
+      padding: 14px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .metric strong {
+      font-size: 26px;
+    }
+
+    .section-title {
+      margin: 26px 0 12px;
+      font-size: 22px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .level-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      min-height: 150px;
+    }
+
+    .level-card h3 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .level-card p {
+      color: var(--muted);
+      line-height: 1.5;
+      min-height: 44px;
+    }
+
+    .level-card button, .primary-button, .secondary-button {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .level-card button, .primary-button {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .secondary-button {
+      background: #f3e4df;
+      color: var(--text);
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .current-head {
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .current-head h2 {
+      margin-bottom: 6px;
+      font-size: 30px;
+    }
+
+    .current-head p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--green);
+    }
+
+    .check-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .check-item span {
+      color: var(--muted);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .result-box {
+      padding: 14px;
+      min-height: 120px;
+    }
+
+    .result-box h3 {
+      margin-bottom: 8px;
+    }
+
+    .result-box ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.8;
+    }
+
+    .encourage {
+      background: #eef8f0;
+      border: 1px solid #c6e4cc;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+      font-weight: 700;
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .slot {
+      padding: 14px 10px;
+      text-align: center;
+      color: var(--muted);
+      min-height: 88px;
+    }
+
+    .slot.done {
+      background: #eaf7ec;
+      border-color: #b9dfbf;
+      color: var(--text);
+    }
+
+    .small-note {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    details {
+      margin-top: 18px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    @media (max-width: 780px) {
+      .metrics, .cards, .result-grid, .goal-top, .goal-form {
+        grid-template-columns: 1fr;
+      }
+
+      .slots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>莹莹运动零食打勾系统</h1>
+      <p>打开就做一小口。只看完成率、力量、坚持和身体主体感，不记录体重、热量或外貌。</p>
+    </section>
+
+    <section class="progress-wrap">
+      <div class="progress-label">
+        <strong>今日完成率</strong>
+        <span id="todayRateText">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="todayRateFill"></div></div>
+    </section>
+
+    <section class="goal-card">
+      <div class="goal-top">
+        <div>
+          <h2>一个月首饰奖励目标</h2>
+          <p class="small-note" id="goalSentence">大概一个月，完成 80 次运动零食后，可以买一个喜欢的首饰。</p>
+        </div>
+        <button class="secondary-button" id="saveGoalBtn">保存奖励目标</button>
+      </div>
+      <div class="goal-form">
+        <div>
+          <label for="goalName">奖励是什么</label>
+          <input id="goalName" type="text" value="一个喜欢的首饰">
+        </div>
+        <div>
+          <label for="goalTarget">一个月大概积累几次运动零食</label>
+          <input id="goalTarget" type="number" min="1" max="999" value="80">
+        </div>
+      </div>
+      <section class="progress-wrap" style="margin:14px 0 0;">
+        <div class="progress-label">
+          <strong id="goalProgressText">0 / 20 次</strong>
+          <span id="goalRateText">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="goalRateFill" style="background:#d6ab2f;"></div></div>
+      </section>
+      <div class="goal-message" id="goalMessage">每一次打钩，都是在把礼物慢慢带近一点。</div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric"><span>运动零食</span><strong id="snackCount">0 次</strong></div>
+      <div class="metric"><span>总动作</span><strong id="totalActions">0 个</strong></div>
+      <div class="metric"><span>已完成</span><strong id="completedActions">0 个</strong></div>
+      <div class="metric"><span>完成率</span><strong id="metricRate">0%</strong></div>
+    </section>
+
+    <h2 class="section-title">1. 选一张今天要做的卡</h2>
+    <section class="cards" id="levelCards"></section>
+
+    <h2 class="section-title">2. 照着做，然后打钩钩</h2>
+    <section class="panel">
+      <div class="current-head" id="currentHead">
+        <h2 id="currentTitle"></h2>
+        <p id="currentSubtitle"></p>
+      </div>
+      <div id="checklist"></div>
+      <button class="primary-button" id="submitBtn">提交这次打钩钩</button>
+    </section>
+
+    <section id="resultSection" hidden>
+      <h2 class="section-title">3. 这次的小结</h2>
+      <div class="encourage" id="encourageText"></div>
+      <section class="progress-wrap">
+        <div class="progress-label">
+          <strong>本次完成率</strong>
+          <span id="lastRateText">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="lastRateFill"></div></div>
+      </section>
+      <div class="result-grid">
+        <div class="result-box">
+          <h3>完成了</h3>
+          <ul id="doneList"></ul>
+        </div>
+        <div class="result-box">
+          <h3>还没完成</h3>
+          <ul id="missedList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">今日打勾格子</h2>
+    <section class="slots" id="slots"></section>
+
+    <h2 class="section-title">本周复盘</h2>
+    <section class="panel">
+      <p class="small-note">当前版本先用这个页面里的记录复盘。关闭页面后，本地浏览器仍会记住今天的数据。</p>
+      <button class="secondary-button" id="reviewBtn">生成本周复盘</button>
+      <div class="soft-review small-note" id="reviewBox"></div>
+    </section>
+
+    <details class="panel">
+      <summary>器材和弹力带说明</summary>
+      <p class="small-note">器材：2 个 7.5kg 哑铃、瑜伽垫。弹力带可以用，但不是必须。</p>
+      <p class="small-note">如果弹力带不够力，就用哑铃、徒手慢速、顶峰停顿 2 秒来增加身体感觉。这里不强迫用某个器材。</p>
+    </details>
+
+    <h2 class="section-title">重新开始</h2>
+    <button class="secondary-button" id="resetBtn">重置今天数据</button>
+  </main>
+
+  <script>
+    const snacks = {
+      "绿色": {
+        minutes: "1 分钟",
+        tagline: "低压力启动",
+        color: "#6fb47c",
+        softColor: "#edf8ef",
+        actions: ["徒手深蹲 10 次", "站姿提踵 15 次", "肩颈放松 30 秒"]
+      },
+      "黄色": {
+        minutes: "3 分钟",
+        tagline: "温和激活",
+        color: "#d6ab2f",
+        softColor: "#fff7dc",
+        actions: ["臀桥 20 次", "俯身哑铃划船 左右各 12 次", "侧卧抬腿 左右各 15 次"]
+      },
+      "红色": {
+        minutes: "5 分钟",
+        tagline: "小小认真",
+        color: "#dc6f74",
+        softColor: "#fff0f0",
+        actions: ["哑铃高脚杯深蹲 12 次", "哑铃罗马尼亚硬拉 12 次", "哑铃划船 左右各 12 次", "平板支撑 20 秒"]
+      }
+    };
+
+    const encouragements = [
+      "出现就已经很好。",
+      "不用完美，下一次继续。",
+      "今天的身体已经被你照顾到一点了。",
+      "这是你自己的力量，不是别人给的。",
+      "完成一点点，也是在和身体重新站到一起。"
+    ];
+
+    const slots = ["早晨", "上午", "中午", "下午", "傍晚", "晚上"];
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const storageKey = `yingying-snacks-${todayKey}`;
+    const goalStorageKey = "yingying-jewelry-goal";
+    let records = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    let goal = JSON.parse(localStorage.getItem(goalStorageKey) || '{"name":"一个喜欢的首饰","target":80}');
+    if (goal.name === "一个喜欢的首饰" && goal.target === 20) {
+      goal.target = 80;
+      localStorage.setItem(goalStorageKey, JSON.stringify(goal));
+    }
+    let currentLevel = "绿色";
+
+    function saveRecords() {
+      localStorage.setItem(storageKey, JSON.stringify(records));
+    }
+
+    function saveGoal() {
+      const targetInput = document.getElementById("goalTarget");
+      const parsedTarget = parseInt(targetInput.value, 10);
+      goal = {
+        name: document.getElementById("goalName").value.trim() || "一个喜欢的首饰",
+        target: Number.isFinite(parsedTarget) && parsedTarget > 0 ? parsedTarget : 80
+      };
+      localStorage.setItem(goalStorageKey, JSON.stringify(goal));
+      renderGoal();
+    }
+
+    function rate(done, total) {
+      return total === 0 ? 0 : Math.round(done / total * 100);
+    }
+
+    function countItems(items) {
+      return items.reduce((map, item) => {
+        map[item] = (map[item] || 0) + 1;
+        return map;
+      }, {});
+    }
+
+    function mostCommon(items, emptyText) {
+      const counts = countItems(items);
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      return sorted.length ? sorted[0][0] : emptyText;
+    }
+
+    function renderLevelCards() {
+      const container = document.getElementById("levelCards");
+      container.innerHTML = "";
+      Object.entries(snacks).forEach(([level, snack]) => {
+        const card = document.createElement("article");
+        card.className = "level-card";
+        card.style.background = snack.softColor;
+        card.style.borderColor = snack.color;
+        card.innerHTML = `
+          <h3 style="color:${snack.color}">${level}卡</h3>
+          <p>${snack.minutes} · ${snack.tagline}<br>点一下，下面就出现今天要做什么。</p>
+          <button type="button">我要做${level}卡</button>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          currentLevel = level;
+          renderCurrentCard();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderCurrentCard() {
+      const snack = snacks[currentLevel];
+      const head = document.getElementById("currentHead");
+      head.style.background = snack.softColor;
+      head.style.border = `1px solid ${snack.color}`;
+      document.getElementById("currentTitle").textContent = `现在做：${currentLevel}卡 · ${snack.minutes}`;
+      document.getElementById("currentSubtitle").textContent = `${snack.tagline}。完成几个勾几个，不需要完美。`;
+
+      const checklist = document.getElementById("checklist");
+      checklist.innerHTML = "";
+      snack.actions.forEach((action, index) => {
+        const label = document.createElement("label");
+        label.className = "check-item";
+        label.innerHTML = `
+          <input type="checkbox" value="${action}">
+          <span><strong>第 ${index + 1} 个动作</strong>${action}</span>
+        `;
+        checklist.appendChild(label);
+      });
+    }
+
+    function renderStats() {
+      const total = records.reduce((sum, record) => sum + record.actions.length, 0);
+      const completed = records.reduce((sum, record) => sum + record.completed.length, 0);
+      const todayRate = rate(completed, total);
+
+      document.getElementById("snackCount").textContent = `${records.length} 次`;
+      document.getElementById("totalActions").textContent = `${total} 个`;
+      document.getElementById("completedActions").textContent = `${completed} 个`;
+      document.getElementById("metricRate").textContent = `${todayRate}%`;
+      document.getElementById("todayRateText").textContent = `${todayRate}%`;
+      document.getElementById("todayRateFill").style.width = `${todayRate}%`;
+    }
+
+    function renderGoal() {
+      const progress = Math.min(records.length, goal.target);
+      const goalRate = rate(progress, goal.target);
+      document.getElementById("goalName").value = goal.name;
+      document.getElementById("goalTarget").value = goal.target;
+      document.getElementById("goalSentence").textContent = `大概一个月，完成 ${goal.target} 次运动零食后，可以买${goal.name}。`;
+      document.getElementById("goalProgressText").textContent = `${progress} / ${goal.target} 次`;
+      document.getElementById("goalRateText").textContent = `${goalRate}%`;
+      document.getElementById("goalRateFill").style.width = `${goalRate}%`;
+
+      const left = Math.max(goal.target - records.length, 0);
+      document.getElementById("goalMessage").textContent = left === 0
+        ? `一个月目标达成了。你可以认真、开心地给自己买${goal.name}。`
+        : `还差 ${left} 次。按一个月慢慢来，每一次打钩都是在把礼物带近一点。`;
+    }
+
+    function renderSlots() {
+      const container = document.getElementById("slots");
+      container.innerHTML = "";
+      slots.forEach((slot, index) => {
+        const div = document.createElement("div");
+        const record = records[index];
+        div.className = record ? "slot done" : "slot";
+        div.innerHTML = record
+          ? `<strong>${slot}</strong><br>✅ ${record.level}卡<br>${record.rate}%`
+          : `<strong>${slot}</strong><br>待出现`;
+        container.appendChild(div);
+      });
+    }
+
+    function renderLastResult(record) {
+      document.getElementById("resultSection").hidden = false;
+      document.getElementById("encourageText").textContent = encouragements[Math.floor(Math.random() * encouragements.length)];
+      document.getElementById("lastRateText").textContent = `${record.rate}%`;
+      document.getElementById("lastRateFill").style.width = `${record.rate}%`;
+
+      const doneList = document.getElementById("doneList");
+      const missedList = document.getElementById("missedList");
+      doneList.innerHTML = record.completed.length ? "" : "<li>这次没有勾选动作，也没关系。</li>";
+      missedList.innerHTML = record.missed.length ? "" : "<li>这次都完成了。</li>";
+      record.completed.forEach(action => doneList.innerHTML += `<li>${action}</li>`);
+      record.missed.forEach(action => missedList.innerHTML += `<li>${action}</li>`);
+    }
+
+    function submitCurrent() {
+      const snack = snacks[currentLevel];
+      const checked = [...document.querySelectorAll("#checklist input:checked")].map(input => input.value);
+      const missed = snack.actions.filter(action => !checked.includes(action));
+      const record = {
+        date: todayKey,
+        level: currentLevel,
+        minutes: snack.minutes,
+        actions: snack.actions,
+        completed: checked,
+        missed,
+        rate: rate(checked.length, snack.actions.length)
+      };
+      records.push(record);
+      saveRecords();
+      renderStats();
+      renderGoal();
+      renderSlots();
+      renderLastResult(record);
+      renderCurrentCard();
+    }
+
+    function renderReview() {
+      const completed = records.flatMap(record => record.completed);
+      const missed = records.flatMap(record => record.missed);
+      const average = records.length
+        ? Math.round(records.reduce((sum, record) => sum + record.rate, 0) / records.length)
+        : 0;
+      const mostDone = mostCommon(completed, "还没有记录");
+      const mostMissed = mostCommon(missed, "暂时没有明显漏掉的动作");
+      const focus = mostMissed === "暂时没有明显漏掉的动作"
+        ? "下周的小重点：继续保持低压力出现，把节奏留住。"
+        : `下周的小重点：先把「${mostMissed}」做得更顺一点。`;
+
+      document.getElementById("reviewBox").innerHTML = `
+        <p><strong>本周总运动零食次数：</strong>${records.length}</p>
+        <p><strong>平均完成率：</strong>${average}%</p>
+        <p><strong>最常完成的动作：</strong>${mostDone}</p>
+        <p><strong>最常漏掉的动作：</strong>${mostMissed}</p>
+        <p><strong>下周一个小重点：</strong>${focus}</p>
+      `;
+    }
+
+    function resetToday() {
+      records = [];
+      saveRecords();
+      document.getElementById("resultSection").hidden = true;
+      document.getElementById("reviewBox").innerHTML = "";
+      renderStats();
+      renderGoal();
+      renderSlots();
+      renderCurrentCard();
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", submitCurrent);
+    document.getElementById("reviewBtn").addEventListener("click", renderReview);
+    document.getElementById("resetBtn").addEventListener("click", resetToday);
+    document.getElementById("saveGoalBtn").addEventListener("click", saveGoal);
+
+    renderLevelCards();
+    renderCurrentCard();
+    renderStats();
+    renderGoal();
+    renderSlots();
+  </script>
+</body>
+</html>
