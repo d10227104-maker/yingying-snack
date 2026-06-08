@@ -11,6 +11,8 @@
       --text: #3f3634;
       --muted: #7a6b67;
       --line: #efdcd6;
+      --shadow: 0 14px 34px rgba(101, 70, 58, 0.08);
+      --soft-shadow: 0 8px 20px rgba(101, 70, 58, 0.06);
       --green: #6fb47c;
       --green-soft: #edf8ef;
       --yellow: #d6ab2f;
@@ -23,7 +25,10 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 14% 0%, rgba(255, 229, 220, 0.9), transparent 28%),
+        radial-gradient(circle at 90% 12%, rgba(237, 248, 239, 0.95), transparent 30%),
+        linear-gradient(180deg, #fffaf7 0%, var(--bg) 45%, #fffdfb 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
     }
@@ -41,11 +46,25 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, #ffffff 0%, #fff0eb 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #fff0eb 70%, #fff7dc 100%);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 28px;
       margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -58px;
+      top: -62px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(111, 180, 124, 0.16);
     }
 
     .hero h1 {
@@ -62,9 +81,10 @@
     .progress-wrap {
       background: #ffffff;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 14px;
       margin-bottom: 18px;
+      box-shadow: var(--soft-shadow);
     }
 
     .progress-label {
@@ -85,17 +105,19 @@
     .progress-fill {
       width: 0%;
       height: 100%;
-      background: var(--green);
+      background: linear-gradient(90deg, var(--green), #d6ab2f);
       border-radius: 99px;
       transition: width 0.25s ease;
     }
 
     .goal-card {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 16px;
       padding: 18px;
       margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
     }
 
     .goal-top {
@@ -134,9 +156,9 @@
     }
 
     .goal-message {
-      background: #fff7dc;
+      background: linear-gradient(135deg, #fff7dc, #fffaf0);
       border: 1px solid #ead287;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px 14px;
       margin-top: 12px;
       color: var(--text);
@@ -145,7 +167,7 @@
 
     .metrics {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 24px;
     }
@@ -153,11 +175,18 @@
     .metric, .panel, .slot, .result-box {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 14px;
+      box-shadow: var(--soft-shadow);
     }
 
     .metric {
       padding: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .metric:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
     }
 
     .metric span {
@@ -174,6 +203,17 @@
     .section-title {
       margin: 26px 0 12px;
       font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 8px;
+      height: 22px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #dc6f74, #d6ab2f, #6fb47c);
     }
 
     .cards {
@@ -184,9 +224,16 @@
 
     .level-card {
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 16px;
       padding: 18px;
       min-height: 150px;
+      box-shadow: var(--soft-shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .level-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
     }
 
     .level-card h3 {
@@ -203,15 +250,17 @@
     .level-card button, .primary-button, .secondary-button {
       width: 100%;
       border: 0;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 12px 14px;
       cursor: pointer;
       font-weight: 700;
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
     }
 
     .level-card button, .primary-button {
-      background: var(--text);
+      background: linear-gradient(135deg, #3f3634, #5b4b47);
       color: #fff;
+      box-shadow: 0 8px 18px rgba(63, 54, 52, 0.18);
     }
 
     .secondary-button {
@@ -219,14 +268,20 @@
       color: var(--text);
     }
 
+    .level-card button:hover, .primary-button:hover, .secondary-button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+    }
+
     .panel {
       padding: 22px;
     }
 
     .current-head {
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 18px;
       margin-bottom: 14px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
     }
 
     .current-head h2 {
@@ -245,10 +300,17 @@
       gap: 12px;
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px;
       margin: 10px 0;
       cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .check-item:hover {
+      transform: translateX(2px);
+      border-color: #d7bdb4;
+      background: #fffdfb;
     }
 
     .check-item input {
@@ -289,9 +351,9 @@
     }
 
     .encourage {
-      background: #eef8f0;
+      background: linear-gradient(135deg, #eef8f0, #ffffff);
       border: 1px solid #c6e4cc;
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 14px;
       margin: 12px 0;
       font-weight: 700;
@@ -308,6 +370,7 @@
       text-align: center;
       color: var(--muted);
       min-height: 88px;
+      transition: transform 0.16s ease;
     }
 
     .slot.done {
@@ -316,10 +379,60 @@
       color: var(--text);
     }
 
+    .slot.done:hover {
+      transform: translateY(-1px);
+    }
+
     .small-note {
       color: var(--muted);
       line-height: 1.7;
       font-size: 14px;
+    }
+
+    .export-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .export-date-row, .cardio-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+      align-items: end;
+    }
+
+    .export-date-row label, .cardio-form label {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .export-date-row input,
+    .export-date-row select,
+    .cardio-form input,
+    .cardio-form select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fffaf8;
+      color: var(--text);
+    }
+
+    textarea.export-box {
+      width: 100%;
+      min-height: 150px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fffaf8;
+      color: var(--text);
+      resize: vertical;
+      line-height: 1.6;
     }
 
     details {
@@ -332,7 +445,7 @@
     }
 
     @media (max-width: 780px) {
-      .metrics, .cards, .result-grid, .goal-top, .goal-form {
+      .metrics, .cards, .result-grid, .goal-top, .goal-form, .export-actions, .export-date-row, .cardio-form {
         grid-template-columns: 1fr;
       }
 
@@ -361,7 +474,7 @@
       <div class="goal-top">
         <div>
           <h2>一个月首饰奖励目标</h2>
-          <p class="small-note" id="goalSentence">大概一个月，完成 80 次运动零食后，可以买一个喜欢的首饰。</p>
+          <p class="small-note" id="goalSentence">大概一个月，积累 60 运动积分后，可以买一个喜欢的首饰。</p>
         </div>
         <button class="secondary-button" id="saveGoalBtn">保存奖励目标</button>
       </div>
@@ -371,22 +484,23 @@
           <input id="goalName" type="text" value="一个喜欢的首饰">
         </div>
         <div>
-          <label for="goalTarget">一个月大概积累几次运动零食</label>
-          <input id="goalTarget" type="number" min="1" max="999" value="80">
+          <label for="goalTarget">一个月目标积分</label>
+          <input id="goalTarget" type="number" min="1" max="999" value="60">
         </div>
       </div>
       <section class="progress-wrap" style="margin:14px 0 0;">
         <div class="progress-label">
-          <strong id="goalProgressText">0 / 20 次</strong>
+          <strong id="goalProgressText">0 / 60 分</strong>
           <span id="goalRateText">0%</span>
         </div>
         <div class="progress-track"><div class="progress-fill" id="goalRateFill" style="background:#d6ab2f;"></div></div>
       </section>
-      <div class="goal-message" id="goalMessage">每一次打钩，都是在把礼物慢慢带近一点。</div>
+      <div class="goal-message" id="goalMessage">力量卡按完成比例计分；走路和跑步按强度 x 时间换算。</div>
     </section>
 
     <section class="metrics">
-      <div class="metric"><span>运动零食</span><strong id="snackCount">0 次</strong></div>
+      <div class="metric"><span>运动记录</span><strong id="snackCount">0 次</strong></div>
+      <div class="metric"><span>今日积分</span><strong id="totalPoints">0 分</strong></div>
       <div class="metric"><span>总动作</span><strong id="totalActions">0 个</strong></div>
       <div class="metric"><span>已完成</span><strong id="completedActions">0 个</strong></div>
       <div class="metric"><span>完成率</span><strong id="metricRate">0%</strong></div>
@@ -405,8 +519,29 @@
       <button class="primary-button" id="submitBtn">提交这次打钩钩</button>
     </section>
 
+    <h2 class="section-title">3. 走路 / 跑步也算</h2>
+    <section class="panel">
+      <p class="small-note">换算规则按大致运动强度来估算：运动积分 ≈ 分钟数 × 强度系数 ÷ 30。轻松走路分低，跑步分高；力量卡按完成比例计分。</p>
+      <div class="cardio-form">
+        <div>
+          <label for="cardioType">运动类型</label>
+          <select id="cardioType">
+            <option value="轻松走路">轻松走路（20 分钟约 2 分）</option>
+            <option value="快走">快走（20 分钟约 3 分）</option>
+            <option value="慢跑">慢跑（20 分钟约 5 分）</option>
+            <option value="跑步">跑步（20 分钟约 6 分）</option>
+          </select>
+        </div>
+        <div>
+          <label for="cardioMinutes">运动分钟数</label>
+          <input id="cardioMinutes" type="number" min="1" max="300" value="20">
+        </div>
+      </div>
+      <button class="secondary-button" id="submitCardioBtn">记录走路 / 跑步</button>
+    </section>
+
     <section id="resultSection" hidden>
-      <h2 class="section-title">3. 这次的小结</h2>
+      <h2 class="section-title">4. 这次的小结</h2>
       <div class="encourage" id="encourageText"></div>
       <section class="progress-wrap">
         <div class="progress-label">
@@ -430,6 +565,32 @@
     <h2 class="section-title">今日打勾格子</h2>
     <section class="slots" id="slots"></section>
 
+    <h2 class="section-title">今日运动数据导出</h2>
+    <section class="panel">
+      <p class="small-note">这段可以直接复制到 Google Sheets。每一行是一口运动零食。每天早上可以选“昨天”，复制昨天的数据。</p>
+      <div class="export-date-row">
+        <div>
+          <label for="exportPreset">导出哪一天</label>
+          <select id="exportPreset">
+            <option value="yesterday" selected>昨天</option>
+            <option value="today">今天</option>
+            <option value="custom">自选日期</option>
+          </select>
+        </div>
+        <div>
+          <label for="exportDate">日期</label>
+          <input id="exportDate" type="date">
+        </div>
+      </div>
+      <div class="export-actions">
+        <button class="secondary-button" id="refreshExportBtn">更新导出数据</button>
+        <button class="secondary-button" id="copyExportBtn">复制到剪贴板</button>
+        <button class="secondary-button" id="downloadCsvBtn">下载 CSV</button>
+      </div>
+      <textarea class="export-box" id="exportText" readonly></textarea>
+      <p class="small-note" id="copyStatus"></p>
+    </section>
+
     <h2 class="section-title">本周复盘</h2>
     <section class="panel">
       <p class="small-note">当前版本先用这个页面里的记录复盘。关闭页面后，本地浏览器仍会记住今天的数据。</p>
@@ -439,8 +600,8 @@
 
     <details class="panel">
       <summary>器材和弹力带说明</summary>
-      <p class="small-note">器材：2 个 7.5kg 哑铃、瑜伽垫。弹力带可以用，但不是必须。</p>
-      <p class="small-note">如果弹力带不够力，就用哑铃、徒手慢速、顶峰停顿 2 秒来增加身体感觉。这里不强迫用某个器材。</p>
+      <p class="small-note">器材：可调哑铃片 1.25kg × 4、2.5kg × 4、瑜伽垫。弹力带可以用，但不是必须。</p>
+      <p class="small-note">动作卡里会直接写建议重量。之后导出数据会记录重量，方便你看见自己慢慢变强。</p>
     </details>
 
     <h2 class="section-title">重新开始</h2>
@@ -452,23 +613,29 @@
       "绿色": {
         minutes: "1 分钟",
         tagline: "低压力启动",
+        points: 1,
+        weight: "徒手",
         color: "#6fb47c",
         softColor: "#edf8ef",
-        actions: ["徒手深蹲 10 次", "站姿提踵 15 次", "肩颈放松 30 秒"]
+        actions: ["徒手箱式深蹲 8–10 次", "站姿提踵 12–15 次", "肩颈放松 30 秒"]
       },
       "黄色": {
         minutes: "3 分钟",
         tagline: "温和激活",
+        points: 3,
+        weight: "5kg/只",
         color: "#d6ab2f",
         softColor: "#fff7dc",
-        actions: ["臀桥 20 次", "俯身哑铃划船 左右各 12 次", "侧卧抬腿 左右各 15 次"]
+        actions: ["哑铃高脚杯深蹲 8–10 次（5kg）", "单臂哑铃划船 左右各 8–10 次（5kg）", "哑铃站姿提踵 12–15 次（5kg/只）"]
       },
       "红色": {
         minutes: "5 分钟",
         tagline: "小小认真",
+        points: 5,
+        weight: "5kg/只，稳了再加",
         color: "#dc6f74",
         softColor: "#fff0f0",
-        actions: ["哑铃高脚杯深蹲 12 次", "哑铃罗马尼亚硬拉 12 次", "哑铃划船 左右各 12 次", "平板支撑 20 秒"]
+        actions: ["哑铃高脚杯深蹲 10–12 次（5kg）", "单臂哑铃划船 左右各 10–12 次（5kg）", "平板支撑 20–30 秒", "站姿核心收紧保持 30 秒"]
       }
     };
 
@@ -485,9 +652,9 @@
     const storageKey = `yingying-snacks-${todayKey}`;
     const goalStorageKey = "yingying-jewelry-goal";
     let records = JSON.parse(localStorage.getItem(storageKey) || "[]");
-    let goal = JSON.parse(localStorage.getItem(goalStorageKey) || '{"name":"一个喜欢的首饰","target":80}');
-    if (goal.name === "一个喜欢的首饰" && goal.target === 20) {
-      goal.target = 80;
+    let goal = JSON.parse(localStorage.getItem(goalStorageKey) || '{"name":"一个喜欢的首饰","target":60}');
+    if (goal.name === "一个喜欢的首饰" && (goal.target === 20 || goal.target === 80)) {
+      goal.target = 60;
       localStorage.setItem(goalStorageKey, JSON.stringify(goal));
     }
     let currentLevel = "绿色";
@@ -501,7 +668,7 @@
       const parsedTarget = parseInt(targetInput.value, 10);
       goal = {
         name: document.getElementById("goalName").value.trim() || "一个喜欢的首饰",
-        target: Number.isFinite(parsedTarget) && parsedTarget > 0 ? parsedTarget : 80
+        target: Number.isFinite(parsedTarget) && parsedTarget > 0 ? parsedTarget : 60
       };
       localStorage.setItem(goalStorageKey, JSON.stringify(goal));
       renderGoal();
@@ -524,6 +691,120 @@
       return sorted.length ? sorted[0][0] : emptyText;
     }
 
+    function pointsForRecord(record) {
+      if (Number.isFinite(record.points)) return record.points;
+      if (record.level === "绿色") return 1;
+      if (record.level === "黄色") return 3;
+      if (record.level === "红色") return 5;
+      return 0;
+    }
+
+    function totalRecordPoints(recordList) {
+      return recordList.reduce((sum, record) => sum + pointsForRecord(record), 0);
+    }
+
+    function cardioPoints(type, minutes) {
+      const intensity = {
+        "轻松走路": 3,
+        "快走": 4.3,
+        "慢跑": 7,
+        "跑步": 9
+      }[type] || 3;
+      return Math.max(1, Math.round(minutes * intensity / 30));
+    }
+
+    function snackEarnedPoints(snack, completedCount) {
+      if (completedCount === 0) return 0;
+      return Math.max(1, Math.round(snack.points * completedCount / snack.actions.length));
+    }
+
+    function dateKeyFromOffset(dayOffset) {
+      const date = new Date();
+      date.setDate(date.getDate() + dayOffset);
+      return date.toISOString().slice(0, 10);
+    }
+
+    function recordsForDate(dateKey) {
+      return JSON.parse(localStorage.getItem(`yingying-snacks-${dateKey}`) || "[]");
+    }
+
+    function selectedExportDate() {
+      return document.getElementById("exportDate").value || dateKeyFromOffset(-1);
+    }
+
+    function setExportDateFromPreset() {
+      const preset = document.getElementById("exportPreset").value;
+      if (preset === "today") {
+        document.getElementById("exportDate").value = todayKey;
+      }
+      if (preset === "yesterday") {
+        document.getElementById("exportDate").value = dateKeyFromOffset(-1);
+      }
+      renderExport();
+    }
+
+    function exportRows(dateKey = selectedExportDate()) {
+      const headers = ["日期", "第几次", "类型", "分钟", "重量", "积分", "完成动作数", "总动作数", "完成率", "完成项目", "漏掉项目"];
+      const exportRecords = dateKey === todayKey ? records : recordsForDate(dateKey);
+      const rows = exportRecords.map((record, index) => [
+        record.date,
+        index + 1,
+        record.kind || `${record.level}卡`,
+        record.minutes,
+        record.weight || "无",
+        pointsForRecord(record),
+        record.completed.length,
+        record.actions.length,
+        `${record.rate}%`,
+        record.completed.join("；") || "无",
+        record.missed.join("；") || "无"
+      ]);
+      return [headers, ...rows];
+    }
+
+    function toTsv(rows) {
+      return rows.map(row => row.join("\t")).join("\n");
+    }
+
+    function toCsv(rows) {
+      return rows.map(row => row.map(value => {
+        const text = String(value).replaceAll('"', '""');
+        return `"${text}"`;
+      }).join(",")).join("\n");
+    }
+
+    function renderExport() {
+      const dateKey = selectedExportDate();
+      const rows = exportRows();
+      const exportText = document.getElementById("exportText");
+      exportText.value = rows.length > 1
+        ? toTsv(rows)
+        : `日期\t第几次\t卡片\t分钟\t完成动作数\t总动作数\t完成率\t完成项目\t漏掉项目\n${dateKey} 还没有提交运动零食。`;
+    }
+
+    async function copyExport() {
+      const exportText = document.getElementById("exportText");
+      exportText.select();
+      try {
+        await navigator.clipboard.writeText(exportText.value);
+        document.getElementById("copyStatus").textContent = "已复制。可以直接粘贴到 Google Sheets。";
+      } catch {
+        document.execCommand("copy");
+        document.getElementById("copyStatus").textContent = "已选中并尝试复制。如果没有成功，可以手动 Ctrl+C。";
+      }
+    }
+
+    function downloadCsv() {
+      const dateKey = selectedExportDate();
+      const csv = toCsv(exportRows());
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `yingying-exercise-${dateKey}.csv`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
     function renderLevelCards() {
       const container = document.getElementById("levelCards");
       container.innerHTML = "";
@@ -534,7 +815,7 @@
         card.style.borderColor = snack.color;
         card.innerHTML = `
           <h3 style="color:${snack.color}">${level}卡</h3>
-          <p>${snack.minutes} · ${snack.tagline}<br>点一下，下面就出现今天要做什么。</p>
+          <p>${snack.minutes} · ${snack.tagline} · 最高 ${snack.points} 分<br>建议重量：${snack.weight}</p>
           <button type="button">我要做${level}卡</button>
         `;
         card.querySelector("button").addEventListener("click", () => {
@@ -551,7 +832,7 @@
       head.style.background = snack.softColor;
       head.style.border = `1px solid ${snack.color}`;
       document.getElementById("currentTitle").textContent = `现在做：${currentLevel}卡 · ${snack.minutes}`;
-      document.getElementById("currentSubtitle").textContent = `${snack.tagline}。完成几个勾几个，不需要完美。`;
+      document.getElementById("currentSubtitle").textContent = `${snack.tagline} · 建议重量：${snack.weight} · 最高 ${snack.points} 分。按完成比例计分。`;
 
       const checklist = document.getElementById("checklist");
       checklist.innerHTML = "";
@@ -570,8 +851,10 @@
       const total = records.reduce((sum, record) => sum + record.actions.length, 0);
       const completed = records.reduce((sum, record) => sum + record.completed.length, 0);
       const todayRate = rate(completed, total);
+      const points = totalRecordPoints(records);
 
       document.getElementById("snackCount").textContent = `${records.length} 次`;
+      document.getElementById("totalPoints").textContent = `${points} 分`;
       document.getElementById("totalActions").textContent = `${total} 个`;
       document.getElementById("completedActions").textContent = `${completed} 个`;
       document.getElementById("metricRate").textContent = `${todayRate}%`;
@@ -580,19 +863,20 @@
     }
 
     function renderGoal() {
-      const progress = Math.min(records.length, goal.target);
+      const currentPoints = totalRecordPoints(records);
+      const progress = Math.min(currentPoints, goal.target);
       const goalRate = rate(progress, goal.target);
       document.getElementById("goalName").value = goal.name;
       document.getElementById("goalTarget").value = goal.target;
-      document.getElementById("goalSentence").textContent = `大概一个月，完成 ${goal.target} 次运动零食后，可以买${goal.name}。`;
-      document.getElementById("goalProgressText").textContent = `${progress} / ${goal.target} 次`;
+      document.getElementById("goalSentence").textContent = `大概一个月，积累 ${goal.target} 运动积分后，可以买${goal.name}。`;
+      document.getElementById("goalProgressText").textContent = `${progress} / ${goal.target} 分`;
       document.getElementById("goalRateText").textContent = `${goalRate}%`;
       document.getElementById("goalRateFill").style.width = `${goalRate}%`;
 
-      const left = Math.max(goal.target - records.length, 0);
+      const left = Math.max(goal.target - currentPoints, 0);
       document.getElementById("goalMessage").textContent = left === 0
         ? `一个月目标达成了。你可以认真、开心地给自己买${goal.name}。`
-        : `还差 ${left} 次。按一个月慢慢来，每一次打钩都是在把礼物带近一点。`;
+        : `还差 ${left} 分。力量卡按完成比例计分，走路和跑步按强度 x 时间换算。`;
     }
 
     function renderSlots() {
@@ -603,7 +887,7 @@
         const record = records[index];
         div.className = record ? "slot done" : "slot";
         div.innerHTML = record
-          ? `<strong>${slot}</strong><br>✅ ${record.level}卡<br>${record.rate}%`
+          ? `<strong>${slot}</strong><br>✅ ${record.kind || `${record.level}卡`}<br>${pointsForRecord(record)} 分`
           : `<strong>${slot}</strong><br>待出现`;
         container.appendChild(div);
       });
@@ -627,10 +911,14 @@
       const snack = snacks[currentLevel];
       const checked = [...document.querySelectorAll("#checklist input:checked")].map(input => input.value);
       const missed = snack.actions.filter(action => !checked.includes(action));
+      const points = snackEarnedPoints(snack, checked.length);
       const record = {
         date: todayKey,
         level: currentLevel,
+        kind: `${currentLevel}卡`,
         minutes: snack.minutes,
+        weight: snack.weight,
+        points,
         actions: snack.actions,
         completed: checked,
         missed,
@@ -641,8 +929,36 @@
       renderStats();
       renderGoal();
       renderSlots();
+      renderExport();
       renderLastResult(record);
       renderCurrentCard();
+    }
+
+    function submitCardio() {
+      const type = document.getElementById("cardioType").value;
+      const minutesInput = parseInt(document.getElementById("cardioMinutes").value, 10);
+      const minutes = Number.isFinite(minutesInput) && minutesInput > 0 ? minutesInput : 20;
+      const points = cardioPoints(type, minutes);
+      const action = `${type} ${minutes} 分钟`;
+      const record = {
+        date: todayKey,
+        level: type,
+        kind: type,
+        minutes: `${minutes} 分钟`,
+        weight: "无",
+        points,
+        actions: [action],
+        completed: [action],
+        missed: [],
+        rate: 100
+      };
+      records.push(record);
+      saveRecords();
+      renderStats();
+      renderGoal();
+      renderSlots();
+      renderExport();
+      renderLastResult(record);
     }
 
     function renderReview() {
@@ -674,19 +990,31 @@
       renderStats();
       renderGoal();
       renderSlots();
+      renderExport();
       renderCurrentCard();
     }
 
     document.getElementById("submitBtn").addEventListener("click", submitCurrent);
+    document.getElementById("submitCardioBtn").addEventListener("click", submitCardio);
     document.getElementById("reviewBtn").addEventListener("click", renderReview);
     document.getElementById("resetBtn").addEventListener("click", resetToday);
     document.getElementById("saveGoalBtn").addEventListener("click", saveGoal);
+    document.getElementById("refreshExportBtn").addEventListener("click", renderExport);
+    document.getElementById("copyExportBtn").addEventListener("click", copyExport);
+    document.getElementById("downloadCsvBtn").addEventListener("click", downloadCsv);
+    document.getElementById("exportPreset").addEventListener("change", setExportDateFromPreset);
+    document.getElementById("exportDate").addEventListener("change", () => {
+      document.getElementById("exportPreset").value = "custom";
+      renderExport();
+    });
 
     renderLevelCards();
     renderCurrentCard();
     renderStats();
     renderGoal();
     renderSlots();
+    document.getElementById("exportDate").value = dateKeyFromOffset(-1);
+    renderExport();
   </script>
 </body>
 </html>
