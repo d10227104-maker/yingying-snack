@@ -78,6 +78,24 @@
       margin-bottom: 0;
     }
 
+    .hero-reminders {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-reminder {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
     .progress-wrap {
       background: #ffffff;
       border: 1px solid var(--line);
@@ -167,7 +185,7 @@
 
     .metrics {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 24px;
     }
@@ -220,6 +238,60 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
+    }
+
+    .action-menu {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .action-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .action-card h3 {
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .action-card p {
+      margin-bottom: 10px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .action-card ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.75;
+    }
+
+    .action-card li + li {
+      margin-top: 8px;
+    }
+
+    .action-card li span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    .card-standard {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--text);
+      font-weight: 700;
+      line-height: 1.5;
     }
 
     .level-card {
@@ -389,6 +461,10 @@
       font-size: 14px;
     }
 
+    .legacy-tools {
+      display: none;
+    }
+
     .export-actions {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -396,15 +472,23 @@
       margin: 12px 0;
     }
 
-    .export-date-row, .cardio-form {
+    .export-date-row, .cardio-form, .weekly-form {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       margin: 12px 0;
       align-items: end;
     }
 
-    .export-date-row label, .cardio-form label {
+    .daily-form {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+      align-items: end;
+    }
+
+    .export-date-row label, .cardio-form label, .weekly-form label, .daily-form label {
       display: block;
       color: var(--muted);
       font-size: 14px;
@@ -414,7 +498,9 @@
     .export-date-row input,
     .export-date-row select,
     .cardio-form input,
-    .cardio-form select {
+    .cardio-form select,
+    .weekly-form input,
+    .daily-form input {
       width: 100%;
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -445,7 +531,7 @@
     }
 
     @media (max-width: 780px) {
-      .metrics, .cards, .result-grid, .goal-top, .goal-form, .export-actions, .export-date-row, .cardio-form {
+      .metrics, .cards, .action-menu, .result-grid, .goal-top, .goal-form, .export-actions, .export-date-row, .cardio-form, .weekly-form, .daily-form, .hero-reminders {
         grid-template-columns: 1fr;
       }
 
@@ -460,6 +546,10 @@
     <section class="hero">
       <h1>莹莹运动零食打勾系统</h1>
       <p>打开就做一小口。只看完成率、力量、坚持和身体主体感，不记录体重、热量或外貌。</p>
+      <div class="hero-reminders">
+        <div class="hero-reminder"><strong>每天 22:00：</strong>登记当天运动零食和总步数比例。</div>
+        <div class="hero-reminder"><strong>每周一：</strong>补上周步数、跑步 / 步行 / 爬高比例。</div>
+      </div>
     </section>
 
     <section class="progress-wrap">
@@ -473,39 +563,138 @@
     <section class="goal-card">
       <div class="goal-top">
         <div>
-          <h2>一个月首饰奖励目标</h2>
-          <p class="small-note" id="goalSentence">大概一个月，积累 60 运动积分后，可以买一个喜欢的首饰。</p>
-        </div>
-        <button class="secondary-button" id="saveGoalBtn">保存奖励目标</button>
-      </div>
-      <div class="goal-form">
-        <div>
-          <label for="goalName">奖励是什么</label>
-          <input id="goalName" type="text" value="一个喜欢的首饰">
-        </div>
-        <div>
-          <label for="goalTarget">一个月目标积分</label>
-          <input id="goalTarget" type="number" min="1" max="999" value="60">
+          <h2>两周首饰奖励目标</h2>
+          <p class="small-note" id="goalSentence">按你现在一周约 60 分的运动量，积累 120 分后，可以买一个喜欢的首饰。</p>
         </div>
       </div>
       <section class="progress-wrap" style="margin:14px 0 0;">
         <div class="progress-label">
-          <strong id="goalProgressText">0 / 60 分</strong>
+          <strong id="goalProgressText">0 / 120 分</strong>
           <span id="goalRateText">0%</span>
         </div>
         <div class="progress-track"><div class="progress-fill" id="goalRateFill" style="background:#d6ab2f;"></div></div>
       </section>
-      <div class="goal-message" id="goalMessage">力量卡按完成比例计分；走路和跑步按强度 x 时间换算。</div>
+      <div class="goal-message" id="goalMessage">这是两周左右的奖励，不是几天刷完的小奖励。</div>
     </section>
 
     <section class="metrics">
-      <div class="metric"><span>运动记录</span><strong id="snackCount">0 次</strong></div>
-      <div class="metric"><span>今日积分</span><strong id="totalPoints">0 分</strong></div>
+      <div class="metric"><span>今日记录</span><strong id="snackCount">0 次</strong></div>
+      <div class="metric"><span>今日积分</span><strong id="todayPoints">0 分</strong></div>
+      <div class="metric"><span>累计积分</span><strong id="totalPoints">0 分</strong></div>
       <div class="metric"><span>总动作</span><strong id="totalActions">0 个</strong></div>
       <div class="metric"><span>已完成</span><strong id="completedActions">0 个</strong></div>
       <div class="metric"><span>完成率</span><strong id="metricRate">0%</strong></div>
     </section>
 
+    <h2 class="section-title">今天照这个做</h2>
+    <section class="action-menu">
+      <article class="action-card" style="border-color:#6fb47c;background:#edf8ef;">
+        <h3 style="color:#4f9660;">绿色卡 · 1 分钟</h3>
+        <p>目标：身体开机，不需要垫子，不流汗。</p>
+        <ul>
+          <li>肩胛后缩夹背 8 次<span>想象把两片肩胛骨轻轻往后、往下放，不要耸肩。</span></li>
+          <li>站姿臀部夹紧 8 次<span>双脚站稳，夹臀 1 秒再放松，重点感受臀部醒来，不要用腰顶。</span></li>
+          <li>站姿核心收紧呼吸 3 次<span>吸气肚子微微扩张，吐气时肚子轻轻收紧，像拉上裤链。</span></li>
+          <li>肩颈放松 10–15 秒<span>肩膀往后绕两圈，然后让肩膀沉下来。</span></li>
+        </ul>
+        <div class="card-standard">绿色卡的标准：做了就赢，不需要有运动感。</div>
+      </article>
+      <article class="action-card" style="border-color:#d6ab2f;background:#fff7dc;">
+        <h3 style="color:#a77b16;">黄色卡 · 3 分钟</h3>
+        <p>目标：背＋臀＋核心轻训练，不用垫子，可用 5kg 哑铃，但太累就徒手。</p>
+        <ul>
+          <li>单臂哑铃划船 左右各 8 次<span>一手扶桌子或椅背，背部发力把哑铃拉向腰侧。重点：不是耸肩拉，是“背把手肘往后带”。</span></li>
+          <li>椅子深蹲 8 次<span>站在椅子前，屁股往后坐，轻轻碰到椅子再站起来。重点：像“屁股往后找椅子”，不要膝盖一直往前冲。</span></li>
+          <li>站姿核心收紧呼吸 4 次<span>站稳，吐气时肚子轻轻收紧，像拉上裤链，维持 2–3 秒。</span></li>
+          <li>靠墙肩颈打开 20 秒<span>背靠墙，肩膀往下沉，手臂轻轻打开，不要硬压。</span></li>
+        </ul>
+        <div class="card-standard">黄色卡的标准：有一点训练感，但不累、不烦、不需要换衣服。</div>
+      </article>
+      <article class="action-card" style="border-color:#dc6f74;background:#fff0f0;">
+        <h3 style="color:#c3545b;">红色卡 · 5 分钟</h3>
+        <p>目标：认真一点练背、臀、核心，但仍然不追求累趴。</p>
+        <ul>
+          <li>单臂哑铃划船 左右各 10 次<span>5kg 可以；如果肩颈代偿，就减重或徒手练动作。重点：手肘往腰侧拉，不是往肩膀拉。</span></li>
+          <li>椅子深蹲 / 高脚杯深蹲 10 次<span>可以徒手，也可以抱一个 5kg 哑铃。重点：屁股往后坐，脚跟踩稳，蹲到舒服的位置就好。</span></li>
+          <li>臀桥 12–15 次<span>躺垫子上，脚踩地，屁股抬起。重点：用臀部发力，不要靠腰顶。</span></li>
+          <li>死虫 Dead Bug 简化版 左右各 5 次<span>躺着，核心轻轻收紧，左右脚慢慢轮流放下再回来。如果太难，就只动脚，不动手。</span></li>
+          <li>鸟狗 Bird Dog 左右各 5 次<span>四足跪姿，对侧手脚伸直。重点：身体不要晃，慢一点。</span></li>
+          <li>肩颈放松＋胸椎打开 30 秒<span>可以做猫牛式，或者坐着把胸口轻轻打开。</span></li>
+        </ul>
+        <div class="card-standard">红色卡的标准：做完觉得身体醒了，而不是被惩罚了。</div>
+      </article>
+    </section>
+
+    <h2 class="section-title">22:00 今日登记</h2>
+    <section class="panel">
+      <p class="small-note">晚上统一登记今天的运动情况。填运动零食次数、总步数、跑步/步行/爬高比例，系统会输出一行可以贴到 Google Sheets 的数据，并加入首饰进度。</p>
+      <div class="daily-form">
+        <div>
+          <label for="dailyDate">日期</label>
+          <input id="dailyDate" type="date">
+        </div>
+        <div>
+          <label for="dailyGreen">绿色卡次数</label>
+          <input id="dailyGreen" type="number" min="0" max="99" value="0">
+        </div>
+        <div>
+          <label for="dailyYellow">黄色卡次数</label>
+          <input id="dailyYellow" type="number" min="0" max="99" value="0">
+        </div>
+        <div>
+          <label for="dailyRed">红色卡次数</label>
+          <input id="dailyRed" type="number" min="0" max="99" value="0">
+        </div>
+        <div>
+          <label for="dailySteps">当天总步数</label>
+          <input id="dailySteps" type="number" min="0" max="999999" value="0">
+        </div>
+        <div>
+          <label for="dailyRunPct">跑步百分比</label>
+          <input id="dailyRunPct" type="number" min="0" max="100" value="0">
+        </div>
+        <div>
+          <label for="dailyWalkPct">步行百分比</label>
+          <input id="dailyWalkPct" type="number" min="0" max="100" value="100">
+        </div>
+        <div>
+          <label for="dailyClimbPct">爬高百分比</label>
+          <input id="dailyClimbPct" type="number" min="0" max="100" value="0">
+        </div>
+      </div>
+      <div class="export-actions">
+        <button class="primary-button" id="generateDailySummaryBtn">生成今日 Sheet 数据</button>
+        <button class="secondary-button" id="copyDailySummaryBtn">复制今日数据</button>
+      </div>
+      <textarea class="export-box" id="dailySummaryText" readonly placeholder="生成后，这里会出现可粘贴到 Google Sheets 的一行数据。"></textarea>
+      <p class="small-note" id="dailySummaryStatus">建议每天 22:00 填一次。</p>
+    </section>
+
+    <h2 class="section-title">补录旧运动数据</h2>
+    <section class="panel">
+      <p class="small-note">把之前导出的表格整段粘贴到这里。系统会按日期导入，并覆盖这些日期里之前从这个格子补录过的记录，避免重复加分。</p>
+      <textarea class="export-box" id="historyImportText" placeholder="日期	第几次	类型	分钟	重量	积分	完成动作数	总动作数	完成率	完成项目	漏掉项目"></textarea>
+      <div class="export-actions">
+        <button class="secondary-button" id="importHistoryBtn">导入旧运动数据</button>
+        <button class="secondary-button" id="checkDoubleCountBtn">检查有没有重复计算</button>
+        <button class="secondary-button" id="fixDoubleCountBtn">矫正重复计算</button>
+      </div>
+      <p class="small-note" id="historyImportStatus">还没有导入旧数据。</p>
+      <div class="soft-review small-note" id="doubleCountResult"></div>
+    </section>
+
+    <h2 class="section-title">生成已有全部数据</h2>
+    <section class="panel">
+      <p class="small-note">把当前浏览器里已经保存的所有运动记录生成一张完整表格。适合贴到 Google Sheets，或一周后发给 GPT 分析。</p>
+      <div class="export-actions">
+        <button class="primary-button" id="generateAllDataBtn">生成已有的全部数据</button>
+        <button class="secondary-button" id="copyAllDataBtn">复制全部数据</button>
+      </div>
+      <textarea class="export-box" id="allDataText" readonly placeholder="点击生成后，这里会出现所有已保存的运动记录。"></textarea>
+      <p class="small-note" id="allDataStatus">还没有生成全部数据。</p>
+    </section>
+
+    <div class="legacy-tools">
     <h2 class="section-title">1. 选一张今天要做的卡</h2>
     <section class="cards" id="levelCards"></section>
 
@@ -521,23 +710,73 @@
 
     <h2 class="section-title">3. 走路 / 跑步也算</h2>
     <section class="panel">
-      <p class="small-note">换算规则按大致运动强度来估算：运动积分 ≈ 分钟数 × 强度系数 ÷ 30。轻松走路分低，跑步分高；力量卡按完成比例计分。</p>
+      <p class="small-note">可以用分钟、步数或距离记录。换算会保守一点，避免某一种特别容易刷分。</p>
       <div class="cardio-form">
         <div>
           <label for="cardioType">运动类型</label>
           <select id="cardioType">
-            <option value="轻松走路">轻松走路（20 分钟约 2 分）</option>
-            <option value="快走">快走（20 分钟约 3 分）</option>
-            <option value="慢跑">慢跑（20 分钟约 5 分）</option>
-            <option value="跑步">跑步（20 分钟约 6 分）</option>
+            <option value="轻松走路">轻松走路</option>
+            <option value="快走">快走</option>
+            <option value="慢跑">慢跑</option>
+            <option value="跑步">跑步</option>
           </select>
         </div>
         <div>
-          <label for="cardioMinutes">运动分钟数</label>
-          <input id="cardioMinutes" type="number" min="1" max="300" value="20">
+          <label for="cardioUnit">输入方式</label>
+          <select id="cardioUnit">
+            <option value="minutes">分钟</option>
+            <option value="steps">步数（走路用）</option>
+            <option value="km">公里（跑步用）</option>
+          </select>
+        </div>
+        <div>
+          <label for="cardioAmount">数值</label>
+          <input id="cardioAmount" type="number" min="1" max="99999" value="20">
         </div>
       </div>
       <button class="secondary-button" id="submitCardioBtn">记录走路 / 跑步</button>
+    </section>
+
+    <h2 class="section-title">粘贴导出数据补录</h2>
+    <section class="panel">
+      <p class="small-note">如果昨天在手机上有运动记录，你把“今日运动数据导出”那段发给自己微信后，可以直接粘贴到这里。系统会自动读取“积分”列，加入首饰进度。</p>
+      <textarea class="export-box" id="backfillText" placeholder="把昨天导出的表格文字粘贴到这里"></textarea>
+      <div class="export-actions">
+        <button class="secondary-button" id="importBackfillBtn">从粘贴内容加入补录积分</button>
+        <button class="secondary-button" id="clearBackfillBtn">清空补录积分</button>
+      </div>
+      <p class="small-note" id="backfillStatus">当前补录：0 分。</p>
+    </section>
+
+    <h2 class="section-title">周一补录上周步数</h2>
+    <section class="panel">
+      <p class="small-note">每周一填一次上周总步数和比例。系统会按保守强度换算积分：步行偏低，跑步偏高，爬高介于快走和跑步之间。</p>
+      <div class="weekly-form">
+        <div>
+          <label for="weeklySteps">上周总步数</label>
+          <input id="weeklySteps" type="number" min="0" max="999999" value="0">
+        </div>
+        <div>
+          <label for="weeklyWalkPct">步行百分比</label>
+          <input id="weeklyWalkPct" type="number" min="0" max="100" value="70">
+        </div>
+        <div>
+          <label for="weeklyRunPct">跑步百分比</label>
+          <input id="weeklyRunPct" type="number" min="0" max="100" value="20">
+        </div>
+        <div>
+          <label for="weeklyClimbPct">爬高百分比</label>
+          <input id="weeklyClimbPct" type="number" min="0" max="100" value="10">
+        </div>
+        <div>
+          <label for="weeklyNote">备注</label>
+          <input id="weeklyNote" type="text" value="上周步数补录">
+        </div>
+        <div>
+          <button class="secondary-button" id="addWeeklyStepsBtn">换算并加入补录积分</button>
+        </div>
+      </div>
+      <p class="small-note" id="weeklyStatus">还没有换算上周步数。</p>
     </section>
 
     <section id="resultSection" hidden>
@@ -591,10 +830,21 @@
       <p class="small-note" id="copyStatus"></p>
     </section>
 
-    <h2 class="section-title">本周复盘</h2>
+    <h2 class="section-title">周复盘</h2>
     <section class="panel">
-      <p class="small-note">当前版本先用这个页面里的记录复盘。关闭页面后，本地浏览器仍会记住今天的数据。</p>
-      <button class="secondary-button" id="reviewBtn">生成本周复盘</button>
+      <p class="small-note">可以看本周，也可以看上周。会读取当前浏览器和当前网址里保存过的记录；换手机、换浏览器或清缓存后，需要用补录功能补回来。</p>
+      <div class="export-date-row">
+        <div>
+          <label for="reviewRange">复盘范围</label>
+          <select id="reviewRange">
+            <option value="thisWeek">本周（周一到今天）</option>
+            <option value="lastWeek">上周（完整周一到周日）</option>
+          </select>
+        </div>
+        <div>
+          <button class="secondary-button" id="reviewBtn">生成周复盘</button>
+        </div>
+      </div>
       <div class="soft-review small-note" id="reviewBox"></div>
     </section>
 
@@ -606,36 +856,37 @@
 
     <h2 class="section-title">重新开始</h2>
     <button class="secondary-button" id="resetBtn">重置今天数据</button>
+    </div>
   </main>
 
   <script>
     const snacks = {
       "绿色": {
         minutes: "1 分钟",
-        tagline: "低压力启动",
+        tagline: "身体开机",
         points: 1,
-        weight: "徒手",
+        weight: "徒手，不用垫子",
         color: "#6fb47c",
         softColor: "#edf8ef",
-        actions: ["徒手箱式深蹲 8–10 次", "站姿提踵 12–15 次", "肩颈放松 30 秒"]
+        actions: ["肩胛后缩夹背 8 次", "站姿臀部夹紧 8 次", "站姿核心收紧呼吸 3 次", "肩颈放松 10–15 秒"]
       },
       "黄色": {
         minutes: "3 分钟",
-        tagline: "温和激活",
+        tagline: "背臀核心轻训练",
         points: 3,
-        weight: "5kg/只",
+        weight: "可用 5kg 哑铃；太累就徒手，不用垫子",
         color: "#d6ab2f",
         softColor: "#fff7dc",
-        actions: ["哑铃高脚杯深蹲 8–10 次（5kg）", "单臂哑铃划船 左右各 8–10 次（5kg）", "哑铃站姿提踵 12–15 次（5kg/只）"]
+        actions: ["单臂哑铃划船 左右各 8 次", "椅子深蹲 8 次", "站姿核心收紧呼吸 4 次", "靠墙肩颈打开 20 秒"]
       },
       "红色": {
         minutes: "5 分钟",
-        tagline: "小小认真",
+        tagline: "背臀核心认真版",
         points: 5,
-        weight: "5kg/只，稳了再加",
+        weight: "5kg 可以；肩颈代偿就减重或徒手",
         color: "#dc6f74",
         softColor: "#fff0f0",
-        actions: ["哑铃高脚杯深蹲 10–12 次（5kg）", "单臂哑铃划船 左右各 10–12 次（5kg）", "平板支撑 20–30 秒", "站姿核心收紧保持 30 秒"]
+        actions: ["单臂哑铃划船 左右各 10 次", "椅子深蹲 / 高脚杯深蹲 10 次", "臀桥 12–15 次", "死虫 Dead Bug 简化版 左右各 5 次", "鸟狗 Bird Dog 左右各 5 次", "肩颈放松＋胸椎打开 30 秒"]
       }
     };
 
@@ -648,30 +899,17 @@
     ];
 
     const slots = ["早晨", "上午", "中午", "下午", "傍晚", "晚上"];
+    const rewardName = "一个喜欢的首饰";
+    const rewardTargetPoints = 120;
     const todayKey = new Date().toISOString().slice(0, 10);
     const storageKey = `yingying-snacks-${todayKey}`;
-    const goalStorageKey = "yingying-jewelry-goal";
+    const backfillStorageKey = "yingying-backfill-points";
     let records = JSON.parse(localStorage.getItem(storageKey) || "[]");
-    let goal = JSON.parse(localStorage.getItem(goalStorageKey) || '{"name":"一个喜欢的首饰","target":60}');
-    if (goal.name === "一个喜欢的首饰" && (goal.target === 20 || goal.target === 80)) {
-      goal.target = 60;
-      localStorage.setItem(goalStorageKey, JSON.stringify(goal));
-    }
+    let backfill = JSON.parse(localStorage.getItem(backfillStorageKey) || '{"points":0,"note":"手动补录"}');
     let currentLevel = "绿色";
 
     function saveRecords() {
       localStorage.setItem(storageKey, JSON.stringify(records));
-    }
-
-    function saveGoal() {
-      const targetInput = document.getElementById("goalTarget");
-      const parsedTarget = parseInt(targetInput.value, 10);
-      goal = {
-        name: document.getElementById("goalName").value.trim() || "一个喜欢的首饰",
-        target: Number.isFinite(parsedTarget) && parsedTarget > 0 ? parsedTarget : 60
-      };
-      localStorage.setItem(goalStorageKey, JSON.stringify(goal));
-      renderGoal();
     }
 
     function rate(done, total) {
@@ -703,7 +941,62 @@
       return recordList.reduce((sum, record) => sum + pointsForRecord(record), 0);
     }
 
-    function cardioPoints(type, minutes) {
+    function allStoredRecords() {
+      const allRecords = [];
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        if (!key || !key.startsWith("yingying-snacks-")) continue;
+
+        try {
+          const storedRecords = JSON.parse(localStorage.getItem(key) || "[]");
+          if (Array.isArray(storedRecords)) {
+            allRecords.push(...storedRecords);
+          }
+        } catch {
+          // Ignore old or broken local records instead of stopping the page.
+        }
+      }
+      return allRecords;
+    }
+
+    function totalProgressPoints() {
+      return totalRecordPoints(allStoredRecords()) + (backfill.points || 0);
+    }
+
+    function allStoredDatedRecords() {
+      const allRecords = [];
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        if (!key || !key.startsWith("yingying-snacks-")) continue;
+
+        const date = key.replace("yingying-snacks-", "");
+        try {
+          const storedRecords = JSON.parse(localStorage.getItem(key) || "[]");
+          if (Array.isArray(storedRecords)) {
+            storedRecords.forEach(record => allRecords.push({ ...record, date: record.date || date }));
+          }
+        } catch {
+          // Ignore old or broken local records instead of stopping the page.
+        }
+      }
+      return allRecords;
+    }
+
+    function cardioMinutesFromInput(type, unit, amount) {
+      if (unit === "minutes") return amount;
+      if (unit === "steps") {
+        const stepsPerMinute = type === "快走" ? 115 : 100;
+        return amount / stepsPerMinute;
+      }
+      if (unit === "km") {
+        const minutesPerKm = type === "慢跑" ? 7.5 : 6.5;
+        return amount * minutesPerKm;
+      }
+      return amount;
+    }
+
+    function cardioPoints(type, unit, amount) {
+      const minutes = cardioMinutesFromInput(type, unit, amount);
       const intensity = {
         "轻松走路": 3,
         "快走": 4.3,
@@ -711,6 +1004,535 @@
         "跑步": 9
       }[type] || 3;
       return Math.max(1, Math.round(minutes * intensity / 30));
+    }
+
+    function cardioUnitLabel(unit) {
+      return {
+        minutes: "分钟",
+        steps: "步",
+        km: "公里"
+      }[unit] || "";
+    }
+
+    function updateCardioUnits() {
+      const type = document.getElementById("cardioType").value;
+      const unitSelect = document.getElementById("cardioUnit");
+      const isWalking = type === "轻松走路" || type === "快走";
+      const options = isWalking
+        ? [["minutes", "分钟"], ["steps", "步数"]]
+        : [["minutes", "分钟"], ["km", "公里"]];
+      unitSelect.innerHTML = options
+        .map(([value, label]) => `<option value="${value}">${label}</option>`)
+        .join("");
+      document.getElementById("cardioAmount").value = isWalking ? 20 : 20;
+    }
+
+    function splitTableLine(line) {
+      return line.includes("\t") ? line.split("\t") : line.split(",");
+    }
+
+    function cleanCell(value) {
+      return String(value || "").trim().replace(/^"|"$/g, "");
+    }
+
+    function actionsFromCell(value) {
+      const text = cleanCell(value);
+      if (!text || text === "无") return [];
+      return text.split(/[；;]/).map(action => action.trim()).filter(Boolean);
+    }
+
+    function parseHistoryTable(text) {
+      const lines = text.trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      if (lines.length < 2) return [];
+
+      const headers = splitTableLine(lines[0]).map(cleanCell);
+      const column = name => headers.indexOf(name);
+      const indexes = {
+        date: column("日期"),
+        type: column("类型"),
+        minutes: column("分钟"),
+        weight: column("重量"),
+        points: column("积分"),
+        completedCount: column("完成动作数"),
+        totalCount: column("总动作数"),
+        rate: column("完成率"),
+        completed: column("完成项目"),
+        missed: column("漏掉项目")
+      };
+
+      if (indexes.date < 0 || indexes.type < 0 || indexes.points < 0) {
+        return [];
+      }
+
+      return lines.slice(1).map(line => {
+        const cells = splitTableLine(line).map(cleanCell);
+        const completed = actionsFromCell(cells[indexes.completed]);
+        const missed = actionsFromCell(cells[indexes.missed]);
+        const type = cells[indexes.type] || "运动记录";
+        const points = Number(cells[indexes.points]);
+        const rateValue = Number(cleanCell(cells[indexes.rate]).replace("%", ""));
+
+        return {
+          date: cells[indexes.date],
+          level: type.replace("卡", ""),
+          kind: type,
+          minutes: cells[indexes.minutes] || "",
+          weight: cells[indexes.weight] || "无",
+          points: Number.isFinite(points) ? points : 0,
+          actions: [...completed, ...missed],
+          completed,
+          missed,
+          rate: Number.isFinite(rateValue) ? rateValue : rate(completed.length, completed.length + missed.length),
+          source: "history-import"
+        };
+      }).filter(record => record.date && record.points > 0);
+    }
+
+    function cardCountsFromRecords(recordList) {
+      return recordList.reduce((counts, record) => {
+        const kind = record.kind || record.level || "";
+        if (kind.includes("绿色")) counts.green += 1;
+        if (kind.includes("黄色")) counts.yellow += 1;
+        if (kind.includes("红色")) counts.red += 1;
+        return counts;
+      }, { green: 0, yellow: 0, red: 0 });
+    }
+
+    function updateDailyFormFromHistory(date, dateRecords) {
+      const counts = cardCountsFromRecords(dateRecords);
+      document.getElementById("dailyDate").value = date;
+      document.getElementById("dailyGreen").value = counts.green;
+      document.getElementById("dailyYellow").value = counts.yellow;
+      document.getElementById("dailyRed").value = counts.red;
+      return counts;
+    }
+
+    function importHistoryRecords() {
+      const textArea = document.getElementById("historyImportText");
+      const status = document.getElementById("historyImportStatus");
+      const importedRecords = parseHistoryTable(textArea.value);
+
+      if (!importedRecords.length) {
+        status.textContent = "没有读到可导入的运动记录。请确认第一行有“日期、类型、积分”等表头。";
+        return;
+      }
+
+      const recordsByDate = importedRecords.reduce((map, record) => {
+        map[record.date] = map[record.date] || [];
+        map[record.date].push(record);
+        return map;
+      }, {});
+
+      Object.entries(recordsByDate).forEach(([date, dateRecords]) => {
+        const key = `yingying-snacks-${date}`;
+        const existingRecords = date === todayKey ? records : recordsForDate(date);
+        const nextRecords = existingRecords
+          .filter(record => record.source !== "history-import")
+          .concat(dateRecords);
+
+        localStorage.setItem(key, JSON.stringify(nextRecords));
+        if (date === todayKey) {
+          records = nextRecords;
+        }
+      });
+
+      const addedPoints = totalRecordPoints(importedRecords);
+      const importedDates = Object.keys(recordsByDate);
+      const formDate = document.getElementById("dailyDate").value || todayKey;
+      const dateForForm = importedDates.length === 1
+        ? importedDates[0]
+        : importedDates.includes(formDate)
+          ? formDate
+          : "";
+      const counts = dateForForm ? updateDailyFormFromHistory(dateForForm, recordsByDate[dateForForm]) : null;
+      textArea.value = "";
+      status.textContent = counts
+        ? `已导入 ${importedRecords.length} 条旧运动记录，共 ${addedPoints} 分。已把 ${dateForForm} 的绿色 ${counts.green} 次、黄色 ${counts.yellow} 次、红色 ${counts.red} 次填到 22:00 今日登记。`
+        : `已导入 ${importedRecords.length} 条旧运动记录，共 ${addedPoints} 分。累计进度已更新；这次包含多个日期，22:00 表单暂不自动改。`;
+      renderStats();
+      renderGoal();
+      renderSlots();
+      renderExport();
+      renderAllData();
+    }
+
+    function duplicateSignature(record) {
+      const completed = (record.completed || []).join("；");
+      const missed = (record.missed || []).join("；");
+      return [
+        record.date || "",
+        record.kind || record.level || "",
+        record.minutes || "",
+        record.weight || "",
+        pointsForRecord(record),
+        completed,
+        missed
+      ].join("|");
+    }
+
+    function checkDoubleCounting() {
+      const resultBox = document.getElementById("doubleCountResult");
+      const storedRecords = allStoredDatedRecords();
+      const duplicateGroups = Object.values(storedRecords.reduce((groups, record) => {
+        const signature = duplicateSignature(record);
+        groups[signature] = groups[signature] || [];
+        groups[signature].push(record);
+        return groups;
+      }, {})).filter(group => group.length > 1);
+
+      const recordsByDate = storedRecords.reduce((map, record) => {
+        map[record.date] = map[record.date] || [];
+        map[record.date].push(record);
+        return map;
+      }, {});
+
+      const mixedSummaryDays = Object.entries(recordsByDate)
+        .map(([date, dateRecords]) => {
+          const summaryRecords = dateRecords.filter(record => record.kind === "22:00今日登记");
+          const detailedRecords = dateRecords.filter(record => record.source === "history-import");
+          if (!summaryRecords.length || !detailedRecords.length) return null;
+
+          return {
+            date,
+            summaryPoints: totalRecordPoints(summaryRecords),
+            detailedPoints: totalRecordPoints(detailedRecords),
+            detailedCount: detailedRecords.length
+          };
+        })
+        .filter(Boolean);
+
+      if (!duplicateGroups.length && !mixedSummaryDays.length) {
+        resultBox.innerHTML = "<p><strong>检查结果：</strong>没有发现明显重复计算。</p>";
+        return;
+      }
+
+      const duplicateHtml = duplicateGroups.map(group => {
+        const first = group[0];
+        const extraPoints = pointsForRecord(first) * (group.length - 1);
+        return `<p>可能重复：${first.date} · ${first.kind || first.level} · ${pointsForRecord(first)} 分，出现 ${group.length} 次，可能多算 ${extraPoints} 分。</p>`;
+      }).join("");
+
+      const mixedHtml = mixedSummaryDays.map(day => (
+        `<p>需要确认：${day.date} 同时有 22:00 汇总 ${day.summaryPoints} 分，和旧表格逐条记录 ${day.detailedCount} 条 / ${day.detailedPoints} 分。如果这两份说的是同一天同一批运动，就可能重复。</p>`
+      )).join("");
+
+      resultBox.innerHTML = `<p><strong>检查结果：</strong>发现可能重复计算：</p>${duplicateHtml}${mixedHtml}`;
+    }
+
+    function correctDoubleCounting() {
+      const resultBox = document.getElementById("doubleCountResult");
+      let removedRecords = 0;
+      let removedPoints = 0;
+      let adjustedDays = 0;
+      let adjustedPoints = 0;
+
+      const storedDates = [];
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        if (key && key.startsWith("yingying-snacks-")) {
+          storedDates.push(key.replace("yingying-snacks-", ""));
+        }
+      }
+
+      storedDates.forEach(date => {
+        const key = `yingying-snacks-${date}`;
+        const originalRecords = recordsForDate(date).map(record => ({ ...record, date: record.date || date }));
+        const seen = new Set();
+        const dedupedRecords = [];
+
+        originalRecords.forEach(record => {
+          const signature = duplicateSignature(record);
+          if (seen.has(signature)) {
+            removedRecords += 1;
+            removedPoints += pointsForRecord(record);
+            return;
+          }
+          seen.add(signature);
+          dedupedRecords.push(record);
+        });
+
+        const detailedSnackPoints = totalRecordPoints(
+          dedupedRecords.filter(record => record.source === "history-import")
+        );
+
+        let pointsToSubtract = detailedSnackPoints;
+        const correctedRecords = dedupedRecords.map(record => {
+          if (record.kind !== "22:00今日登记" || pointsToSubtract <= 0) {
+            return record;
+          }
+
+          const originalPoints = pointsForRecord(record);
+          const subtract = Math.min(originalPoints, pointsToSubtract);
+          pointsToSubtract -= subtract;
+
+          if (subtract <= 0) return record;
+
+          adjustedDays += 1;
+          adjustedPoints += subtract;
+          const newPoints = Math.max(originalPoints - subtract, 0);
+          const action = `已矫正重复计算：保留旧表格里的运动零食明细，这条 22:00 登记只保留步数/其他剩余积分 ${newPoints} 分。`;
+
+          return {
+            ...record,
+            kind: "22:00步数登记",
+            level: "步数登记",
+            points: newPoints,
+            actions: [action],
+            completed: [action],
+            missed: [],
+            source: "double-count-corrected"
+          };
+        });
+
+        localStorage.setItem(key, JSON.stringify(correctedRecords));
+        if (date === todayKey) {
+          records = correctedRecords;
+        }
+      });
+
+      if (!removedRecords && !adjustedDays) {
+        resultBox.innerHTML = "<p><strong>矫正结果：</strong>没有找到需要自动矫正的重复计算。</p>";
+        return;
+      }
+
+      resultBox.innerHTML = `
+        <p><strong>矫正结果：</strong>已处理可能重复计算。</p>
+        <p>删除完全重复记录：${removedRecords} 条，少算回 ${removedPoints} 分。</p>
+        <p>调整 22:00 汇总记录：${adjustedDays} 条，少算回 ${adjustedPoints} 分。</p>
+        <p>现在可以再点一次“检查有没有重复计算”确认。</p>
+      `;
+
+      renderStats();
+      renderGoal();
+      renderSlots();
+      renderExport();
+      renderAllData();
+    }
+
+    function parseBackfillPoints(text) {
+      const cleanText = text.trim();
+      if (!cleanText) return 0;
+      if (/^\d+(\.\d+)?$/.test(cleanText)) return Math.round(Number(cleanText));
+
+      const lines = cleanText.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      if (!lines.length) return 0;
+
+      const splitLine = line => line.includes("\t") ? line.split("\t") : line.split(",");
+      const header = splitLine(lines[0]).map(cell => cell.trim());
+      let pointsIndex = header.indexOf("积分");
+      let startIndex = pointsIndex >= 0 ? 1 : 0;
+
+      if (pointsIndex < 0) {
+        pointsIndex = 5;
+      }
+
+      return lines.slice(startIndex).reduce((sum, line) => {
+        const cells = splitLine(line).map(cell => cell.trim().replace(/^"|"$/g, ""));
+        const value = Number(cells[pointsIndex]);
+        return sum + (Number.isFinite(value) ? value : 0);
+      }, 0);
+    }
+
+    function importBackfill() {
+      const pastedText = document.getElementById("backfillText").value;
+      const addedPoints = parseBackfillPoints(pastedText);
+      if (addedPoints <= 0) {
+        document.getElementById("backfillStatus").textContent = "没有读到可补录的积分。请确认粘贴内容里有“积分”这一列。";
+        return;
+      }
+      backfill = {
+        points: (backfill.points || 0) + addedPoints,
+        note: `已从粘贴数据补录，最近加入 ${addedPoints} 分`
+      };
+      localStorage.setItem(backfillStorageKey, JSON.stringify(backfill));
+      document.getElementById("backfillText").value = "";
+      renderStats();
+      renderGoal();
+      renderBackfill();
+    }
+
+    function clearBackfill() {
+      backfill = { points: 0, note: "已清空补录" };
+      localStorage.setItem(backfillStorageKey, JSON.stringify(backfill));
+      document.getElementById("backfillText").value = "";
+      renderStats();
+      renderGoal();
+      renderBackfill();
+    }
+
+    function weeklyStepPoints(totalSteps, walkPct, runPct, climbPct) {
+      const pctTotal = walkPct + runPct + climbPct;
+      if (!totalSteps || pctTotal <= 0) {
+        return { points: 0, walkPoints: 0, runPoints: 0, climbPoints: 0 };
+      }
+
+      const normalizedWalk = walkPct / pctTotal;
+      const normalizedRun = runPct / pctTotal;
+      const normalizedClimb = climbPct / pctTotal;
+
+      const walkSteps = totalSteps * normalizedWalk;
+      const runSteps = totalSteps * normalizedRun;
+      const climbSteps = totalSteps * normalizedClimb;
+
+      const walkPoints = Math.round((walkSteps / 100) * 3 / 30);
+      const runPoints = Math.round((runSteps / 160) * 9 / 30);
+      const climbPoints = Math.round((climbSteps / 80) * 7 / 30);
+
+      return {
+        points: walkPoints + runPoints + climbPoints,
+        walkPoints,
+        runPoints,
+        climbPoints
+      };
+    }
+
+    function numberFromInput(id) {
+      const value = parseFloat(document.getElementById(id).value);
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    }
+
+    function dailySnackPoints(green, yellow, red) {
+      return green * 1 + yellow * 3 + red * 5;
+    }
+
+    function generateDailySummary() {
+      const date = document.getElementById("dailyDate").value || todayKey;
+      const green = numberFromInput("dailyGreen");
+      const yellow = numberFromInput("dailyYellow");
+      const red = numberFromInput("dailyRed");
+      const steps = numberFromInput("dailySteps");
+      const runPct = numberFromInput("dailyRunPct");
+      const walkPct = numberFromInput("dailyWalkPct");
+      const climbPct = numberFromInput("dailyClimbPct");
+      const snackCount = green + yellow + red;
+      const snackPoints = dailySnackPoints(green, yellow, red);
+      const stepResult = weeklyStepPoints(steps, walkPct, runPct, climbPct);
+      const totalPoints = snackPoints + stepResult.points;
+      const pctTotal = walkPct + runPct + climbPct;
+
+      const headers = [
+        "日期",
+        "绿色卡次数",
+        "黄色卡次数",
+        "红色卡次数",
+        "运动零食总次数",
+        "运动零食积分",
+        "当天总步数",
+        "跑步百分比",
+        "步行百分比",
+        "爬高百分比",
+        "步数积分",
+        "今日总积分",
+        "备注"
+      ];
+      const row = [
+        date,
+        green,
+        yellow,
+        red,
+        snackCount,
+        snackPoints,
+        steps,
+        `${runPct}%`,
+        `${walkPct}%`,
+        `${climbPct}%`,
+        stepResult.points,
+        totalPoints,
+        pctTotal === 100 ? "22:00 今日登记" : `比例合计 ${pctTotal}%，系统已自动按比例归一换算`
+      ];
+
+      document.getElementById("dailySummaryText").value = toTsv([headers, row]);
+      document.getElementById("dailySummaryStatus").textContent =
+        `今日总积分 ${totalPoints} 分：运动零食 ${snackPoints} 分，步数 ${stepResult.points} 分。已加入 120 分首饰进度。`;
+      saveDailySummaryRecord({
+        date,
+        green,
+        yellow,
+        red,
+        snackCount,
+        snackPoints,
+        steps,
+        runPct,
+        walkPct,
+        climbPct,
+        stepPoints: stepResult.points,
+        totalPoints
+      });
+    }
+
+    function saveDailySummaryRecord(summary) {
+      const action = `22:00登记：绿色${summary.green}次，黄色${summary.yellow}次，红色${summary.red}次，步数${summary.steps}，跑步${summary.runPct}%，步行${summary.walkPct}%，爬高${summary.climbPct}%`;
+      const record = {
+        date: summary.date,
+        level: "今日登记",
+        kind: "22:00今日登记",
+        minutes: "全天",
+        weight: "汇总",
+        points: summary.totalPoints,
+        actions: [action],
+        completed: [action],
+        missed: [],
+        rate: 100
+      };
+
+      const key = `yingying-snacks-${summary.date}`;
+      const existingRecords = summary.date === todayKey ? records : recordsForDate(summary.date);
+      const nextRecords = existingRecords
+        .filter(item => item.kind !== "22:00今日登记")
+        .concat(record);
+      localStorage.setItem(key, JSON.stringify(nextRecords));
+      if (summary.date === todayKey) {
+        records = nextRecords;
+      }
+      renderStats();
+      renderGoal();
+      renderSlots();
+      renderExport();
+      renderAllData();
+    }
+
+    async function copyDailySummary() {
+      if (!document.getElementById("dailySummaryText").value.trim()) {
+        generateDailySummary();
+      }
+      const summaryText = document.getElementById("dailySummaryText");
+      summaryText.select();
+      try {
+        await navigator.clipboard.writeText(summaryText.value);
+        document.getElementById("dailySummaryStatus").textContent = "已复制今日数据，可以粘贴到 Google Sheets。";
+      } catch {
+        document.execCommand("copy");
+        document.getElementById("dailySummaryStatus").textContent = "已选中并尝试复制。如果没有成功，可以手动 Ctrl+C。";
+      }
+    }
+
+    function addWeeklySteps() {
+      const totalSteps = parseInt(document.getElementById("weeklySteps").value, 10) || 0;
+      const walkPct = parseFloat(document.getElementById("weeklyWalkPct").value) || 0;
+      const runPct = parseFloat(document.getElementById("weeklyRunPct").value) || 0;
+      const climbPct = parseFloat(document.getElementById("weeklyClimbPct").value) || 0;
+      const note = document.getElementById("weeklyNote").value.trim() || "上周步数补录";
+      const result = weeklyStepPoints(totalSteps, walkPct, runPct, climbPct);
+
+      if (result.points <= 0) {
+        document.getElementById("weeklyStatus").textContent = "没有算出积分。请检查总步数和百分比。";
+        return;
+      }
+
+      backfill = {
+        points: (backfill.points || 0) + result.points,
+        note: `${note}：加入 ${result.points} 分`
+      };
+      localStorage.setItem(backfillStorageKey, JSON.stringify(backfill));
+      document.getElementById("weeklyStatus").textContent =
+        `已加入 ${result.points} 分：步行 ${result.walkPoints} 分，跑步 ${result.runPoints} 分，爬高 ${result.climbPoints} 分。`;
+      renderStats();
+      renderGoal();
+      renderBackfill();
+    }
+
+    function renderBackfill() {
+      document.getElementById("backfillStatus").textContent = `当前补录：${backfill.points || 0} 分。${backfill.note || ""}`;
     }
 
     function snackEarnedPoints(snack, completedCount) {
@@ -726,6 +1548,40 @@
 
     function recordsForDate(dateKey) {
       return JSON.parse(localStorage.getItem(`yingying-snacks-${dateKey}`) || "[]");
+    }
+
+    function dateKeyFromDate(date) {
+      return date.toISOString().slice(0, 10);
+    }
+
+    function weekDateKeys(range = "thisWeek") {
+      const today = new Date();
+      const day = today.getDay();
+      const mondayOffset = day === 0 ? -6 : 1 - day;
+      const monday = new Date(today);
+      monday.setDate(today.getDate() + mondayOffset);
+      if (range === "lastWeek") {
+        monday.setDate(monday.getDate() - 7);
+      }
+
+      const endDate = range === "lastWeek"
+        ? new Date(new Date(monday).setDate(monday.getDate() + 6))
+        : today;
+
+      const keys = [];
+      const cursor = new Date(monday);
+      while (cursor <= endDate) {
+        keys.push(dateKeyFromDate(cursor));
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      return keys;
+    }
+
+    function recordsForWeek(range = "thisWeek") {
+      return weekDateKeys(range).flatMap(dateKey => {
+        const dayRecords = dateKey === todayKey ? records : recordsForDate(dateKey);
+        return dayRecords.map(record => ({ ...record, date: record.date || dateKey }));
+      });
     }
 
     function selectedExportDate() {
@@ -762,6 +1618,33 @@
       return [headers, ...rows];
     }
 
+    function exportAllRows() {
+      const headers = ["日期", "第几次", "类型", "分钟", "重量", "积分", "完成动作数", "总动作数", "完成率", "完成项目", "漏掉项目"];
+      const recordsByDate = allStoredDatedRecords().reduce((map, record) => {
+        map[record.date] = map[record.date] || [];
+        map[record.date].push(record);
+        return map;
+      }, {});
+
+      const rows = Object.keys(recordsByDate).sort().flatMap(date => (
+        recordsByDate[date].map((record, index) => [
+          date,
+          index + 1,
+          record.kind || `${record.level}卡`,
+          record.minutes,
+          record.weight || "无",
+          pointsForRecord(record),
+          (record.completed || []).length,
+          (record.actions || []).length,
+          `${record.rate || 0}%`,
+          (record.completed || []).join("；") || "无",
+          (record.missed || []).join("；") || "无"
+        ])
+      ));
+
+      return [headers, ...rows];
+    }
+
     function toTsv(rows) {
       return rows.map(row => row.join("\t")).join("\n");
     }
@@ -779,7 +1662,35 @@
       const exportText = document.getElementById("exportText");
       exportText.value = rows.length > 1
         ? toTsv(rows)
-        : `日期\t第几次\t卡片\t分钟\t完成动作数\t总动作数\t完成率\t完成项目\t漏掉项目\n${dateKey} 还没有提交运动零食。`;
+        : `日期\t第几次\t类型\t分钟\t重量\t积分\t完成动作数\t总动作数\t完成率\t完成项目\t漏掉项目\n${dateKey} 还没有提交运动零食。`;
+    }
+
+    function renderAllData() {
+      const rows = exportAllRows();
+      const allDataText = document.getElementById("allDataText");
+      const totalRows = rows.length - 1;
+      const totalPoints = rows.slice(1).reduce((sum, row) => sum + Number(row[5] || 0), 0);
+
+      allDataText.value = totalRows > 0
+        ? toTsv(rows)
+        : "日期\t第几次\t类型\t分钟\t重量\t积分\t完成动作数\t总动作数\t完成率\t完成项目\t漏掉项目\n还没有已保存的运动记录。";
+      document.getElementById("allDataStatus").textContent =
+        totalRows > 0 ? `已生成 ${totalRows} 条记录，共 ${totalPoints} 分。` : "还没有可生成的数据。";
+    }
+
+    async function copyAllData() {
+      if (!document.getElementById("allDataText").value.trim()) {
+        renderAllData();
+      }
+      const allDataText = document.getElementById("allDataText");
+      allDataText.select();
+      try {
+        await navigator.clipboard.writeText(allDataText.value);
+        document.getElementById("allDataStatus").textContent = "已复制全部数据，可以粘贴到 Google Sheets。";
+      } catch {
+        document.execCommand("copy");
+        document.getElementById("allDataStatus").textContent = "已选中并尝试复制。如果没有成功，可以手动 Ctrl+C。";
+      }
     }
 
     async function copyExport() {
@@ -852,9 +1763,11 @@
       const completed = records.reduce((sum, record) => sum + record.completed.length, 0);
       const todayRate = rate(completed, total);
       const points = totalRecordPoints(records);
+      const allPoints = totalProgressPoints();
 
       document.getElementById("snackCount").textContent = `${records.length} 次`;
-      document.getElementById("totalPoints").textContent = `${points} 分`;
+      document.getElementById("todayPoints").textContent = `${points} 分`;
+      document.getElementById("totalPoints").textContent = `${allPoints} 分`;
       document.getElementById("totalActions").textContent = `${total} 个`;
       document.getElementById("completedActions").textContent = `${completed} 个`;
       document.getElementById("metricRate").textContent = `${todayRate}%`;
@@ -863,20 +1776,18 @@
     }
 
     function renderGoal() {
-      const currentPoints = totalRecordPoints(records);
-      const progress = Math.min(currentPoints, goal.target);
-      const goalRate = rate(progress, goal.target);
-      document.getElementById("goalName").value = goal.name;
-      document.getElementById("goalTarget").value = goal.target;
-      document.getElementById("goalSentence").textContent = `大概一个月，积累 ${goal.target} 运动积分后，可以买${goal.name}。`;
-      document.getElementById("goalProgressText").textContent = `${progress} / ${goal.target} 分`;
+      const currentPoints = totalProgressPoints();
+      const progress = Math.min(currentPoints, rewardTargetPoints);
+      const goalRate = rate(progress, rewardTargetPoints);
+      document.getElementById("goalSentence").textContent = `按你现在一周约 60 分的运动量，积累 ${rewardTargetPoints} 分后，可以买${rewardName}。`;
+      document.getElementById("goalProgressText").textContent = `${currentPoints} / ${rewardTargetPoints} 分`;
       document.getElementById("goalRateText").textContent = `${goalRate}%`;
       document.getElementById("goalRateFill").style.width = `${goalRate}%`;
 
-      const left = Math.max(goal.target - currentPoints, 0);
+      const left = Math.max(rewardTargetPoints - currentPoints, 0);
       document.getElementById("goalMessage").textContent = left === 0
-        ? `一个月目标达成了。你可以认真、开心地给自己买${goal.name}。`
-        : `还差 ${left} 分。力量卡按完成比例计分，走路和跑步按强度 x 时间换算。`;
+        ? `两周目标达成了。你可以认真、开心地给自己买${rewardName}。`
+        : `还差 ${left} 分。按一周约 60 分的节奏，这是一个刚刚好的两周首饰目标。`;
     }
 
     function renderSlots() {
@@ -936,15 +1847,17 @@
 
     function submitCardio() {
       const type = document.getElementById("cardioType").value;
-      const minutesInput = parseInt(document.getElementById("cardioMinutes").value, 10);
-      const minutes = Number.isFinite(minutesInput) && minutesInput > 0 ? minutesInput : 20;
-      const points = cardioPoints(type, minutes);
-      const action = `${type} ${minutes} 分钟`;
+      const unit = document.getElementById("cardioUnit").value;
+      const amountInput = parseFloat(document.getElementById("cardioAmount").value);
+      const amount = Number.isFinite(amountInput) && amountInput > 0 ? amountInput : 20;
+      const points = cardioPoints(type, unit, amount);
+      const minutes = Math.round(cardioMinutesFromInput(type, unit, amount));
+      const action = `${type} ${amount} ${cardioUnitLabel(unit)}（约 ${minutes} 分钟）`;
       const record = {
         date: todayKey,
         level: type,
         kind: type,
-        minutes: `${minutes} 分钟`,
+        minutes: unit === "minutes" ? `${amount} 分钟` : `约 ${minutes} 分钟`,
         weight: "无",
         points,
         actions: [action],
@@ -962,19 +1875,26 @@
     }
 
     function renderReview() {
-      const completed = records.flatMap(record => record.completed);
-      const missed = records.flatMap(record => record.missed);
-      const average = records.length
-        ? Math.round(records.reduce((sum, record) => sum + record.rate, 0) / records.length)
+      const selectedRange = document.getElementById("reviewRange").value;
+      const rangeLabel = selectedRange === "lastWeek" ? "上周" : "本周";
+      const weekRecords = recordsForWeek(selectedRange);
+      const completed = weekRecords.flatMap(record => record.completed);
+      const missed = weekRecords.flatMap(record => record.missed);
+      const average = weekRecords.length
+        ? Math.round(weekRecords.reduce((sum, record) => sum + record.rate, 0) / weekRecords.length)
         : 0;
+      const weekPoints = totalRecordPoints(weekRecords);
       const mostDone = mostCommon(completed, "还没有记录");
       const mostMissed = mostCommon(missed, "暂时没有明显漏掉的动作");
       const focus = mostMissed === "暂时没有明显漏掉的动作"
         ? "下周的小重点：继续保持低压力出现，把节奏留住。"
         : `下周的小重点：先把「${mostMissed}」做得更顺一点。`;
+      const range = weekDateKeys(selectedRange);
 
       document.getElementById("reviewBox").innerHTML = `
-        <p><strong>本周总运动零食次数：</strong>${records.length}</p>
+        <p><strong>${rangeLabel}范围：</strong>${range[0]} 到 ${range[range.length - 1]}</p>
+        <p><strong>${rangeLabel}总运动记录次数：</strong>${weekRecords.length}</p>
+        <p><strong>${rangeLabel}运动积分：</strong>${weekPoints} 分</p>
         <p><strong>平均完成率：</strong>${average}%</p>
         <p><strong>最常完成的动作：</strong>${mostDone}</p>
         <p><strong>最常漏掉的动作：</strong>${mostMissed}</p>
@@ -996,9 +1916,19 @@
 
     document.getElementById("submitBtn").addEventListener("click", submitCurrent);
     document.getElementById("submitCardioBtn").addEventListener("click", submitCardio);
+    document.getElementById("generateDailySummaryBtn").addEventListener("click", generateDailySummary);
+    document.getElementById("copyDailySummaryBtn").addEventListener("click", copyDailySummary);
+    document.getElementById("importHistoryBtn").addEventListener("click", importHistoryRecords);
+    document.getElementById("checkDoubleCountBtn").addEventListener("click", checkDoubleCounting);
+    document.getElementById("fixDoubleCountBtn").addEventListener("click", correctDoubleCounting);
+    document.getElementById("generateAllDataBtn").addEventListener("click", renderAllData);
+    document.getElementById("copyAllDataBtn").addEventListener("click", copyAllData);
+    document.getElementById("importBackfillBtn").addEventListener("click", importBackfill);
+    document.getElementById("clearBackfillBtn").addEventListener("click", clearBackfill);
+    document.getElementById("addWeeklyStepsBtn").addEventListener("click", addWeeklySteps);
+    document.getElementById("cardioType").addEventListener("change", updateCardioUnits);
     document.getElementById("reviewBtn").addEventListener("click", renderReview);
     document.getElementById("resetBtn").addEventListener("click", resetToday);
-    document.getElementById("saveGoalBtn").addEventListener("click", saveGoal);
     document.getElementById("refreshExportBtn").addEventListener("click", renderExport);
     document.getElementById("copyExportBtn").addEventListener("click", copyExport);
     document.getElementById("downloadCsvBtn").addEventListener("click", downloadCsv);
@@ -1013,6 +1943,9 @@
     renderStats();
     renderGoal();
     renderSlots();
+    renderBackfill();
+    updateCardioUnits();
+    document.getElementById("dailyDate").value = todayKey;
     document.getElementById("exportDate").value = dateKeyFromOffset(-1);
     renderExport();
   </script>
