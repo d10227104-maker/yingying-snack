@@ -294,6 +294,17 @@
       line-height: 1.5;
     }
 
+    .quick-register-button {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .quick-register-status {
+      margin: -10px 0 20px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
     .level-card {
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -598,6 +609,7 @@
           <li>肩颈放松 10–15 秒<span>肩膀往后绕两圈，然后让肩膀沉下来。</span></li>
         </ul>
         <div class="card-standard">绿色卡的标准：做了就赢，不需要有运动感。</div>
+        <button class="secondary-button quick-register-button" data-register-level="绿色">完成绿色卡，登记 +1</button>
       </article>
       <article class="action-card" style="border-color:#d6ab2f;background:#fff7dc;">
         <h3 style="color:#a77b16;">黄色卡 · 3 分钟</h3>
@@ -609,6 +621,7 @@
           <li>靠墙肩颈打开 20 秒<span>背靠墙，肩膀往下沉，手臂轻轻打开，不要硬压。</span></li>
         </ul>
         <div class="card-standard">黄色卡的标准：有一点训练感，但不累、不烦、不需要换衣服。</div>
+        <button class="secondary-button quick-register-button" data-register-level="黄色">完成黄色卡，登记 +1</button>
       </article>
       <article class="action-card" style="border-color:#dc6f74;background:#fff0f0;">
         <h3 style="color:#c3545b;">红色卡 · 5 分钟</h3>
@@ -622,8 +635,10 @@
           <li>肩颈放松＋胸椎打开 30 秒<span>可以做猫牛式，或者坐着把胸口轻轻打开。</span></li>
         </ul>
         <div class="card-standard">红色卡的标准：做完觉得身体醒了，而不是被惩罚了。</div>
+        <button class="secondary-button quick-register-button" data-register-level="红色">完成红色卡，登记 +1</button>
       </article>
     </section>
+    <p class="quick-register-status" id="quickRegisterStatus">白天每做完一张卡，就点一次登记；晚上 22:00 再填步数并生成今日 Sheet 数据。</p>
 
     <h2 class="section-title">22:00 今日登记</h2>
     <section class="panel">
@@ -1395,6 +1410,12 @@
       return green * 1 + yellow * 3 + red * 5;
     }
 
+    function detailedSnackPointsForDate(date) {
+      return recordsForDate(date)
+        .filter(record => ["绿色", "黄色", "红色"].includes(record.level))
+        .reduce((sum, record) => sum + pointsForRecord(record), 0);
+    }
+
     function generateDailySummary() {
       const date = document.getElementById("dailyDate").value || todayKey;
       const green = numberFromInput("dailyGreen");
@@ -1461,14 +1482,16 @@
     }
 
     function saveDailySummaryRecord(summary) {
-      const action = `22:00登记：绿色${summary.green}次，黄色${summary.yellow}次，红色${summary.red}次，步数${summary.steps}，跑步${summary.runPct}%，步行${summary.walkPct}%，爬高${summary.climbPct}%`;
+      const detailedSnackPoints = detailedSnackPointsForDate(summary.date);
+      const summaryPoints = Math.max(0, summary.totalPoints - detailedSnackPoints);
+      const action = `22:00登记：绿色${summary.green}次，黄色${summary.yellow}次，红色${summary.red}次，步数${summary.steps}，跑步${summary.runPct}%，步行${summary.walkPct}%，爬高${summary.climbPct}%。其中 ${detailedSnackPoints} 分运动零食已在白天逐次登记，本次只补入 ${summaryPoints} 分，避免重复计算。`;
       const record = {
         date: summary.date,
         level: "今日登记",
         kind: "22:00今日登记",
         minutes: "全天",
         weight: "汇总",
-        points: summary.totalPoints,
+        points: summaryPoints,
         actions: [action],
         completed: [action],
         missed: [],
@@ -1504,6 +1527,49 @@
         document.execCommand("copy");
         document.getElementById("dailySummaryStatus").textContent = "已选中并尝试复制。如果没有成功，可以手动 Ctrl+C。";
       }
+    }
+
+    function incrementDailyCardCount(level) {
+      const inputMap = {
+        "绿色": "dailyGreen",
+        "黄色": "dailyYellow",
+        "红色": "dailyRed"
+      };
+      const input = document.getElementById(inputMap[level]);
+      input.value = numberFromInput(inputMap[level]) + 1;
+    }
+
+    function registerSnackCard(level) {
+      const snack = snacks[level];
+      if (!snack) return;
+
+      document.getElementById("dailyDate").value = todayKey;
+      incrementDailyCardCount(level);
+
+      const record = {
+        date: todayKey,
+        level,
+        kind: `${level}卡`,
+        minutes: snack.minutes,
+        weight: snack.weight,
+        points: snack.points,
+        actions: snack.actions,
+        completed: snack.actions,
+        missed: [],
+        rate: 100,
+        source: "quick-register"
+      };
+
+      records.push(record);
+      saveRecords();
+      renderStats();
+      renderGoal();
+      renderSlots();
+      renderExport();
+      renderAllData();
+
+      document.getElementById("quickRegisterStatus").textContent =
+        `已登记 1 张${level}卡，+${snack.points} 分。22:00 今日登记里的${level}卡次数已自动 +1。`;
     }
 
     function addWeeklySteps() {
@@ -1923,6 +1989,9 @@
     document.getElementById("fixDoubleCountBtn").addEventListener("click", correctDoubleCounting);
     document.getElementById("generateAllDataBtn").addEventListener("click", renderAllData);
     document.getElementById("copyAllDataBtn").addEventListener("click", copyAllData);
+    document.querySelectorAll("[data-register-level]").forEach(button => {
+      button.addEventListener("click", () => registerSnackCard(button.dataset.registerLevel));
+    });
     document.getElementById("importBackfillBtn").addEventListener("click", importBackfill);
     document.getElementById("clearBackfillBtn").addEventListener("click", clearBackfill);
     document.getElementById("addWeeklyStepsBtn").addEventListener("click", addWeeklySteps);
